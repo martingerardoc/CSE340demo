@@ -1,0 +1,77 @@
+/* Responsive */
+@media (max-width: 768px) {
+  /* Checkerboard background stays on body */
+  body {
+    background-image: url(../images/site/checkerboard.jpg);
+  }
+
+  /* Navbar stays sticky */
+  .navbar {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    position: sticky;
+    top: 0;
+  }
+
+  /* Mobile menu */
+  .navbar ul {
+    flex-direction: column;
+    width: 100%;
+    display: none; /* hidden by default */
+    background-color: #333333;
+  }
+
+  .navbar ul.show {
+    display: flex; /* shown when toggled */
+  }
+
+  /* Hamburger visible on mobile */
+  .hamburger {
+    display: block;
+    color: red; /* highlight */
+    position: relative; /* stays inside sticky navbar */
+  }
+
+  /* Stack boxes vertically in the new order */
+  .main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .hero-box {
+    order: 0; /* welcome on top */
+    background-image: url("../images/vehicles/delorean-tn.jpg");
+    background-position: center;
+    background-size: cover;
+  }
+
+  .delorean-reviews {
+    order: 1; /* second */
+  }
+
+  .delorean-upgrades {
+    order: 2; /* last */
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  /* Stack upgrade items vertically */
+  .delorean-upgrades .upgrade-grid {
+    grid-template-columns: 1fr; /* single column */
+  }
+
+  /* Reduce image size on mobile */
+  .upgrade-item img {
+    width: 60%;
+    max-width: 100px;
+  }
+
+  /* Optional: spacing between stacked boxes */
+  .box-row { 
+    flex-direction: column;
+    gap: 20px;
+  }
+}
